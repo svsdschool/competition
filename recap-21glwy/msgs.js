@@ -61,18 +61,19 @@
     const shift = () => slides.forEach((s, i) => s.style.translate = `${(i - cur) * step() + dragX}px 0`);
     const snap = (dx, v) => { track.classList.remove("drag"); let n = Math.round(cur - (dx + v * 520) / step()); if (n === cur && Math.abs(dx) > W() * .12) n = cur - Math.sign(dx); n = Math.max(0, Math.min(Q.length - 1, n)); dragX = 0; cur = n; layout(); };
     let d = null, swiped = false, lastK = 0, wt = 0, raw = 0;
-    track.addEventListener("pointerdown", e => { if (e.button || state !== "open") return; d = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), v: 0, vy: 0, axis: null }; swiped = false; });
+    track.addEventListener("pointerdown", e => { if (e.button || state !== "open") return; d = { x: e.clientX, y: e.clientY, lx: e.clientX, ly: e.clientY, lt: performance.now(), v: 0, vy: 0, axis: null, touch: e.pointerType !== "mouse", hist: [[performance.now(), e.clientX, e.clientY]] }; swiped = false; });
     track.addEventListener("pointermove", e => { if (!d) return; const dx = e.clientX - d.x, dy = e.clientY - d.y;
-      if (!d.axis && Math.hypot(dx, dy) > 6) { d.axis = Math.abs(dy) > Math.abs(dx) ? "y" : "x"; track.setPointerCapture(e.pointerId); track.classList.add("drag"); track.classList.toggle("pull", d.axis === "y"); }
-      if (!d.axis) return; const now = performance.now(), dt = Math.max(1, now - d.lt); d.v = (e.clientX - d.lx) / dt; d.vy = (e.clientY - d.ly) / dt; d.lx = e.clientX; d.ly = e.clientY; d.lt = now;
+      if (!d.axis && Math.hypot(dx, dy) > 6) { d.axis = Math.abs(dy) > Math.abs(dx) * .75 ? "y" : "x"; /* slightly diagonal swipes count as up/down */ track.setPointerCapture(e.pointerId); track.classList.add("drag"); track.classList.toggle("pull", d.axis === "y"); }
+      const now = performance.now(); d.hist.push([now, e.clientX, e.clientY]); while (d.hist.length > 2 && now - d.hist[0][0] > 90) d.hist.shift();
+      if (!d.axis) return; const h0 = d.hist[0], dt = Math.max(16, now - h0[0]); d.v = (e.clientX - h0[1]) / dt; d.vy = (e.clientY - h0[2]) / dt; d.lx = e.clientX; d.ly = e.clientY; d.lt = now;
       if (d.axis === "x") { dragX = band(dx * 1.6); shift(); return; }
       lastK = dy; const sc = 1 - Math.min(.3, Math.abs(dy) / 1100), g = geo(cur), f = Math.min(1, Math.abs(dy) / 420);
       slides[cur].style.transform = `translate(${dx * .5 + (1 - sc) * g.w / 2}px, ${dy + (1 - sc) * g.h / 2}px) scale(${sc})`; bg.style.opacity = 1 - f * .85; xb.style.opacity = foot.style.opacity = 1 - Math.min(1, f * 2.5);
       slides.forEach(o => { if (o === slides[cur]) return; o.style.opacity = .4 * (1 - Math.min(1, f * 2.5)); o.style.transform = `translateX(${Math.sign(+o.dataset.i - cur) * Math.min(1, f * 1.6) * innerWidth * .18}px)`; }); });
-    const release = () => { if (!d) return; const { axis, v, vy } = d; d = null; if (!axis) return; swiped = true;
+    const release = () => { if (!d) return; const { axis, v, touch } = d; let { vy } = d; if (performance.now() - d.lt > 120) vy = 0; /* finger held still before lifting: no flick */ d = null; if (!axis) return; swiped = true;
       if (axis === "x") return snap(dragX, v * 1.6);
       const s = slides[cur], t = s.style.transform; track.classList.remove("drag", "pull");
-      if (Math.abs(lastK) > 110 || Math.abs(vy) > .6) return close(t);
+      if (Math.abs(lastK) > (touch ? 70 : 110) || Math.abs(vy) > (touch ? .35 : .6)) return close(t); // fingers: a shorter pull or a gentler flick closes
       s.style.transform = ""; s.animate([{ transform: t }, { transform: "none" }], SNAP); [bg, xb, foot].forEach(e => e.style.opacity = 1);
       slides.forEach(o => { if (o === s) return; const t0 = o.style.transform; o.style.opacity = ""; o.style.transform = ""; if (t0) o.animate([{ transform: t0 }, { transform: "none" }], SNAP); }); };
     track.addEventListener("pointerup", release); track.addEventListener("pointercancel", release); track.addEventListener("lostpointercapture", release);

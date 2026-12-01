@@ -108,6 +108,8 @@
       anim.onfinish = done; closeTimer = setTimeout(done, anim.effect.getTiming().duration + 200); // backup in case the browser drops onfinish
     };
     el.addEventListener("click", e => { const a = e.target.closest("a"); if (!a) return; e.preventDefault(); const i = +a.dataset.i;
+      // phones and tablets: hand the video straight to YouTube (its app or player) instead of embedding it in the viewer
+      if (matchMedia("(hover: none) and (pointer: coarse)").matches) { window.open(a.href, "_blank", "noopener"); return; }
       // start from the floating hover preview when it's showing, otherwise from the row
       let r; if (fl.classList.contains("on")) r = fl.getBoundingClientRect(); else { const rr = a.getBoundingClientRect(); r = new DOMRect(rr.left + rr.width * .45, rr.top + rr.height / 2 - 79, 280, 157.5); }
       r.i = i; open(i, r); });

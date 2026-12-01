@@ -10,6 +10,8 @@
 .vx-pc { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12px; color: var(--vx-dim); text-transform: uppercase; letter-spacing: .4px; }
 .vx-pc svg { flex: none; margin-top: -1px; }
 .vx-pc.top { color: var(--vx-ink); }
+/* phones: the Winner/Finalist label sits above the title so the title gets the full width */
+@media (max-width: 640px) { .vx a { grid-template-columns: 1fr auto; row-gap: 4px; } .vx a > .vx-pc { grid-column: 1 / -1; } }
 /* the play mark: no container, just a small play mark + the length in grey; darkens on hover */
 .vx-pill { display: inline-flex; align-items: center; gap: 8px; color: var(--vx-dim); font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .1px; white-space: nowrap; transition: color .2s, translate .45s var(--vx-spring); }
 .vx-pill i { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }

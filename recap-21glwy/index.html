@@ -345,7 +345,18 @@
   #st4 .sched { border-top: 0; } #st4 .m:not([data-k="nat"]) .sched { border-top: 1px solid var(--line); } #st4 .sched > div:last-child { border-bottom: 0; padding-bottom: 0; }
   #st4.still *, #st4.still .m { transition: none !important; } #st4, #st4 * { overflow-anchor: none; }
   .fly4 { position: absolute; z-index: 5; pointer-events: none; transform-origin: 0 0; } .fly4 img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  @media (max-width: 640px) { #st4 .mini .hrs { display: none; } #st4 .strip > * { height: 110px; } }
+  /* phones: everything a notch smaller so it fits the width */
+  @media (max-width: 640px) {
+    .tfb { height: 104px; padding: 14px 14px 13px; border-radius: 18px; } .tfb .lab { font-size: 13px; } .tfb .n { font-size: 32px; }
+    #st4 .m { padding: 15px 14px 15px 18px; } #st4 .m.open { padding-bottom: 8px; }
+    #st4 .hd { gap: 10px; } #st4 .tt { font-size: 18px; } #st4 .tt small { font-size: 13px; }
+    #st4 .mini { gap: 10px; } #st4 .mini .hrs { display: none; } #st4 .mth { gap: 4px; } #st4 .mth > div { width: 42px; height: 36px; border-radius: 9px; }
+    #st4 .tog { width: 34px; height: 34px; } #st4 .strip { gap: 6px; margin-top: 14px; } #st4 .strip > * { height: 92px; border-radius: 14px; } #st4 .strip > .n { height: 72px; }
+    #st4 .n { padding: 10px 11px; } #st4 .n b { font-size: 20px; } #st4 .n span { font-size: 12px; }
+    #st4 .tt { min-width: 0; white-space: normal; }
+    .sched > div { grid-template-columns: 64px 1fr; column-gap: 10px; row-gap: 6px; font-size: 14px; } .sched > div > span:first-child { font-size: 12px; align-self: start; padding-top: 2px; }
+    .sched .trail { grid-column: 2; justify-self: start; margin-block: 0; } .sched .trail:empty { display: none; } .sched .trail .spill { margin-left: -10px; } /* avatars + play link drop under the title */
+  }
   /* once a row has settled open, its schedule stops clipping, so avatar tooltips can poke out */
   #st4 .m.open:not([data-busy]) .body > div { overflow: visible; }
   #st4 .m.open:not([data-busy]) .sw > div { overflow: visible; } #st4 .strip > a:hover { z-index: 2; } /* hovered photos grow past their box instead of being cut */

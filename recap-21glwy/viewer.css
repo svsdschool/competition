@@ -1,0 +1,53 @@
+/* Finalist videos: index list + hover preview + full-screen lightbox. Shared by v7.html and videos.html. */
+.vx, .vx-float, .lb { --vx-spring: cubic-bezier(.34,1.56,.64,1); --vx-ease: cubic-bezier(.2,.9,.3,1); --vx-ink: var(--ink, #2a2a2a); --vx-dim: var(--dim, #8a8a8a); --vx-line: var(--line, #ebebeb); }
+
+/* index list */
+.vx { border-top: 1px solid var(--vx-line); }
+.vx a { display: grid; grid-template-columns: 112px 1fr auto; gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--vx-line); color: var(--vx-ink); text-decoration: none; font-size: 15px; line-height: 1.35;
+  transition: padding .4s var(--vx-ease), background .25s, color .2s; }
+.vx a:hover { padding-left: 14px; padding-right: 14px; background: #f8f8f9; } /* left side nudges right, pill nudges left */
+.vx small { display: block; color: var(--vx-dim); font-size: 13px; margin-top: 2px; }
+.vx-pc { display: inline-flex; align-items: center; gap: 5px; white-space: nowrap; font-size: 12px; color: var(--vx-dim); text-transform: uppercase; letter-spacing: .4px; }
+.vx-pc svg { flex: none; margin-top: -1px; }
+.vx-pc.top { color: var(--vx-ink); }
+/* the play mark: no container, just a small play mark + the length in grey; darkens on hover */
+.vx-pill { display: inline-flex; align-items: center; gap: 8px; color: var(--vx-dim); font-size: 13px; font-variant-numeric: tabular-nums; letter-spacing: .1px; white-space: nowrap; transition: color .2s, translate .45s var(--vx-spring); }
+.vx-pill i { width: 0; height: 0; border-left: 7px solid currentColor; border-top: 4.5px solid transparent; border-bottom: 4.5px solid transparent; }
+.vx a:hover .vx-pill { color: var(--vx-ink); translate: -2px 0; }
+
+/* hover preview: follows the cursor, grows from it */
+.vx-float { position: fixed; left: 0; top: 0; z-index: 50; width: 280px; aspect-ratio: 16/9; border-radius: 14px; overflow: hidden; pointer-events: none; box-shadow: 0 20px 50px rgba(0,0,0,.25);
+  opacity: 0; scale: .7; transform-origin: 50% 50%; /* the card is centred on the cursor, so it grows out from the cursor */ transition: opacity .25s, scale .4s var(--vx-spring); }
+.vx-float.on { opacity: 1; scale: 1; }
+.vx-float img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .2s; }
+
+/* lightbox */
+.lb { position: fixed; inset: 0; z-index: 100; visibility: hidden; font-size: 15px; line-height: 1.35; color: var(--vx-ink); }
+.lb.open { visibility: visible; } .lb.closing { pointer-events: none; } /* clicks during a close fall through, so you can reopen straight away */
+.lb img { display: block; }
+.lb-bg { position: absolute; inset: 0; background: rgba(255,255,255,.82); backdrop-filter: blur(28px) saturate(1.2); -webkit-backdrop-filter: blur(28px) saturate(1.2); opacity: 0; }
+.lb-back { position: absolute; right: 22px; top: 22px; z-index: 3; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(0,0,0,.05); color: var(--vx-ink); cursor: pointer; opacity: 0; transition: background .2s, scale .35s var(--vx-spring); }
+.lb-back:hover { background: rgba(0,0,0,.09); scale: 1.08; }
+.lb-track { position: absolute; inset: 0; touch-action: none; cursor: grab; transform-origin: 50% 45%; transition: scale var(--snap-dur, .5s) var(--snap-ease, ease); }
+.lb-track.drag { transition: none; cursor: grabbing; } .lb-track.still .lb-slide { transition: none; } .lb-track.drag .lb-slide { transition: opacity .2s; }
+.lb-track.drag:not(.pull) .lb-slide { opacity: 1; } /* while scrolling or dragging sideways, every video is fully visible */
+.lb-track.drag iframe { pointer-events: none; }
+.lb-slide { position: absolute; left: 0; top: 0; border-radius: 18px; overflow: hidden; background: #000; user-select: none; -webkit-user-select: none; box-shadow: 0 30px 80px rgba(0,0,0,.18); transform-origin: 0 0;
+  transition: translate var(--snap-dur, .7s) var(--snap-ease, ease), opacity .3s; }
+.lb-slide img, .lb-slide iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.lb-slide:not(.cur) { opacity: .45; }
+.lb-slide:not(.cur):hover { opacity: .7; }
+.lb-play { position: absolute; left: 50%; top: 50%; width: 76px; height: 76px; margin: -38px; border-radius: 50%; pointer-events: none;
+  background: linear-gradient(160deg, rgba(255,255,255,.22), rgba(0,0,0,.28) 45%, rgba(0,0,0,.36)); backdrop-filter: blur(14px) saturate(1.8); -webkit-backdrop-filter: blur(14px) saturate(1.8);
+  box-shadow: inset 0 1px 1px rgba(255,255,255,.7), inset 0 0 0 1px rgba(255,255,255,.3), 0 8px 24px rgba(0,0,0,.25); transition: scale .4s var(--vx-spring), opacity .3s; }
+.lb-play::after { content: ""; position: absolute; left: 31px; top: 25px; border-left: 20px solid #fff; border-top: 13px solid transparent; border-bottom: 13px solid transparent; filter: drop-shadow(0 1px 2px rgba(0,0,0,.35)); }
+.lb-slide.cur:hover .lb-play { scale: 1.08; }
+.lb-slide:not(.cur) .lb-play { opacity: 0; }
+.lb-foot { position: absolute; left: 0; right: 0; display: grid; justify-items: center; gap: 14px; text-align: center; opacity: 0; }
+.lb-cap small { display: block; color: var(--vx-dim); font-size: 13px; margin-top: 2px; }
+.lb-cap .capl { display: flex; justify-content: center; align-items: center; height: 16px; margin-bottom: 6px; } /* same height with or without an icon */
+.lb-cap .vx-pc { justify-content: center; line-height: 1; font-size: 11px; }
+.lb-dots { display: flex; gap: 2px; }
+.lb-dots button { width: 18px; height: 18px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; padding: 0; }
+.lb-dots button::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #c9c9cd; transition: background .2s, scale .3s var(--vx-spring); }
+.lb-dots button.on::after { background: #111; scale: 1.15; }

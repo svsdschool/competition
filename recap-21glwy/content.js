@@ -228,7 +228,7 @@ window.CASE = {
     stats: [
       { n: "736", label: "Entered" },
       { n: "74", label: "Top portfolios", link: "https://docs.google.com/spreadsheets/d/1H7CD98YeZZeotu2DOD2p3IXIc6dbKcIiSlx7tXjCFAo/edit?usp=sharing" }, // the top-portfolios sheet
-      { n: "15", label: "Came to NYC", key: "nyc" },
+      { n: "15", label: "Flown to NYC", key: "nyc" },
     ],
     // testimonial screenshots, in ranked order (from "Comments for Site"; Frame 4 last)
     // the highlighted line from each screenshot (same order as quotes), plus an outcome tag where the message says one

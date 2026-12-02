@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-talent="b">
 <script>
   // opening animation timings (ms)
   window.T = { wordDur: 900, wordStag: 45, logoAt: 2650, logoStag: 260, moveAt: 1500, moveDur: 1000, restAfter: 600, fadeDur: 900, fadeStag: 370, ease: [.73, -.01, .1, 1] };
@@ -293,6 +293,21 @@
     box-shadow: inset 0 1px 1px rgba(255,255,255,.95), inset 0 -1px 1px rgba(255,255,255,.4), inset 0 0 0 1px rgba(255,255,255,.6), inset 0 -8px 14px -10px rgba(0,0,0,.08), 0 0 0 .5px rgba(0,0,0,.06), 0 6px 18px rgba(0,0,0,.1);
     transition: transform .4s var(--spring), color .25s; }
   .msgw { margin-top: 10px; }
+  /* talent layout B (toggle): two stat boxes side by side, then a full-width "top portfolios" box with a tilted mini sheet */
+  .tf2, html[data-talent="b"] .tf:not(.tf2), html[data-talent="b"] .tsheet { display: none; }
+  html[data-talent="b"] .tf2 { display: grid; grid-template-columns: 1fr 1fr; align-items: stretch; margin-bottom: 44px; }
+  .tfw { grid-column: 1 / -1; position: relative; height: 150px; color: var(--ink); text-decoration: none; cursor: pointer; transition: scale .55s cubic-bezier(.34,1.4,.64,1); }
+  .tfw:hover, .tfw.hov { scale: var(--mh-b, 1.02); } .tfw .n { font-size: 76px; } .tfw:active { scale: 1.04; transition: scale .3s cubic-bezier(.34,1.8,.64,1); }
+  .msheet { position: absolute; right: var(--ms-x, 64px); top: var(--ms-y, 21px); width: calc(250px * var(--ms-s, .71) * var(--ms-m, 1)); aspect-ratio: var(--ms-ar, 1.6); display: flex; flex-direction: column; padding: 7px; border-radius: 13px; background: #fff; rotate: calc(var(--ms-r, -4.5) * 1deg); transform-origin: 30% 100%;
+    box-shadow: 0 0 0 1px var(--line), 0 1px 2px rgba(0,0,0,.04), 0 6px 14px -6px rgba(0,0,0,.08); transition: rotate .7s var(--spring), translate .7s var(--spring), box-shadow .4s; }
+  .tfw:hover .msheet, .tfw.hov .msheet { rotate: calc(var(--mh-r, 3) * 1deg); translate: var(--mh-x, -8px) var(--mh-y, -6px); scale: var(--mh-s, 1); box-shadow: 0 0 0 1px var(--line), 0 2px 4px rgba(0,0,0,.04), 0 12px 22px -8px rgba(0,0,0,.1); }
+  .msheet .mtop { display: flex; padding: 1px 3px 6px; }
+  .msheet .tgrid { display: block; flex: 1; min-height: 0; font-size: 10px; border-radius: 8px; }
+  .msheet .tgrid .r { grid-template-columns: 20px 1.2fr 1.4fr 1fr; } .msheet .tgrid .r > span { padding: 5px 7px; } .msheet .tgrid i { height: 5px; margin-top: 3px; }
+  .tfw:hover .tgrid i, .tfw.hov .tgrid i { animation: tshim 1.5s cubic-bezier(.4,0,.2,1) infinite; }
+  /* same round button as the photo box and the messages card: 44px glass, top-right, springs up on hover */
+  .tfw .mx-g { right: 14px; top: 14px; z-index: 3; } .tfw:hover .mx-g, .tfw.hov .mx-g { scale: 1.1; } .tfw:active .mx-g { scale: .94; }
+  .tfw { z-index: 2; } @media (max-width: 640px) { .tfw { height: 120px; --ms-m: .79; } .tfw .n { font-size: 54px; } html[data-talent="b"] .tf2 { margin-bottom: 36px; } .msheet { right: calc(var(--ms-x, 64px) * .7 + 20px); top: calc(var(--ms-y, 21px) * .7 - 3px); aspect-ratio: var(--ms-ar, 1.6); } .msheet .tgrid .r { grid-template-columns: 14px 1fr 1fr; } .msheet .tgrid .r > span:last-child { display: none; } .msheet .tgrid .r > span { padding: 4px 5px; } }
   /* stage pages lightbox */
   .pgx { position: fixed; inset: 0; z-index: 100; visibility: hidden; }
   .pgx.open { visibility: visible; } .pgx.closing { pointer-events: none; }
@@ -393,7 +408,7 @@
   const eb = (n, t) => `<div class="eyebrow rv"><b>${n}</b>${t}</div>`;
   const vidCard = p => `<div class="vid"><div class="media" data-yt="${p.yt}"><span class="place${p.place === "Winner" ? " w" : ""}">${p.place}</span><img src="https://i.ytimg.com/vi/${p.yt}/maxresdefault.jpg" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${p.yt}/mqdefault.jpg'" alt="" loading="lazy"><span class="play"></span></div><div class="cap">${p.project}<small>${p.team}</small></div></div>`;
   // host avatars; hover one for name + company. A big group (the crit guests) gets its own line under the item instead
-  const CROWD = 5, avList = by => `<span class="avs${by.length >= CROWD ? " crowd" : ""}">${by.map(p => { const nm = isT(p.name) ? p.name.tbd : p.name, co = isT(p.company) ? p.company.tbd : (p.company || ""), ini = isT(p.name) ? "?" : p.name.split(" ").map(w => w[0]).join("").slice(0, 2);
+  const CROWD = 1, avList = by => `<span class="avs${by.length >= CROWD ? " crowd" : ""}">${by.map(p => { const nm = isT(p.name) ? p.name.tbd : p.name, co = isT(p.company) ? p.company.tbd : (p.company || ""), ini = isT(p.name) ? "?" : p.name.split(" ").map(w => w[0]).join("").slice(0, 2);
     return `<span class="avw" tabindex="0"><span class="avtip"><b>${nm}</b>${co}</span>${isT(p.photo) ? `<i class="av tbd-av">${ini}</i>` : `<img class="av" src="${p.photo}" alt="${nm}">`}</span>`; }).join("")}</span>`;
   const av = r => r.by && r.by.length < CROWD ? avList(r.by) : "", crowd = r => r.by && r.by.length >= CROWD ? avList(r.by) : "";
   // schedule rows; a row tied to a recorded session gets a play pill with its length
@@ -444,6 +459,11 @@
     <section id="talent">
       <h2 class="rv">${B.headline}</h2>
       <div class="tf rv">${B.stats.map((s, i) => `<div class="tfb"><span class="lab">${s.label}</span><span class="n">${roll(s.n, i)}</span></div>`).join("")}</div>
+      ${(() => { const L = B.stats.find(x => x.link) || {}, rest = B.stats.filter(x => x !== L), gi = s => B.stats.indexOf(s);
+        return `<div class="tf tf2 rv">${rest.map(s => `<div class="tfb"><span class="lab">${s.label}</span><span class="n">${roll(s.n, gi(s))}</span></div>`).join("")}
+        <a class="tfb tfw" ${href(L.link)}><span class="lab">${L.label}</span><span class="n">${roll(L.n, gi(L))}</span>
+          <span class="msheet"><span class="mtop"><svg width="12" height="16" viewBox="0 0 18 24"><path d="M2 0h9.5L18 6.5V22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#0F9D58"/><path d="M11.5 0 18 6.5h-4.5a2 2 0 0 1-2-2z" fill="#87CEAC"/><path d="M4 11h10v8H4z" fill="#fff"/></svg></span><span class="tgrid"><span class="r"><span></span><span>Name</span><span>Portfolio</span><span>School</span></span>${Array.from({ length: 10 }, (_, i) => `<span class="r"><span>${i + 1}</span><span><i style="width:${60 + (i * 13) % 30}%"></i></span><span><i style="width:${70 + (i * 7) % 25}%"></i></span><span><i style="width:${50 + (i * 11) % 35}%"></i></span></span>`).join("")}</span></span>
+          <span class="mx-g"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></span></a></div>`; })()}
       ${(() => { const s = B.stats.find(x => x.link) || {}; return `<a class="tsheet rv" ${href(s.link)}><div class="tgrid"><div class="r"><span></span><span>Name</span><span>Portfolio</span><span>School</span></div>${Array.from({ length: 5 }, (_, i) => `<div class="r"><span>${i + 1}</span><span><i style="width:${60 + (i * 13) % 30}%"></i></span><span><i style="width:${70 + (i * 7) % 25}%"></i></span><span><i style="width:${50 + (i * 11) % 35}%"></i></span></div>`).join("")}</div>
         <div class="bar"><b><svg class="gs" width="18" height="24" viewBox="0 0 18 24"><path d="M2 0h9.5L18 6.5V22a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2V2a2 2 0 0 1 2-2z" fill="#0F9D58"/><path d="M11.5 0 18 6.5h-4.5a2 2 0 0 1-2-2z" fill="#87CEAC"/><path d="M4 11h10v8H4z" fill="#fff"/><path d="M4.9 11.9h3.6v2.65H4.9zm4.6 0h3.6v2.65H9.5zM4.9 15.45h3.6v2.65H4.9zm4.6 0h3.6v2.65H9.5z" fill="#0F9D58"/></svg><span class="t">${s.label || "Top portfolios"}${isT(s.n) ? "" : ` · ${s.n} students`}</span>${isT(s.link) ? v(s.link) : ""}</b><span class="go3"><svg width="16" height="16" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10 10 4M5 4h5v5"/></svg></span></div></a>`; })()}
       <div class="rv msgw"><div id="msgs"></div></div>
@@ -480,7 +500,7 @@
       const small = { transform: `translate(${R.left - T.left - cx * k}px, ${R.top - T.top - cy * k}px) scale(${k})`, clipPath: `inset(${cy}px ${cx}px round ${11 / k}px)` }, big = { transform: "none", clipPath: "inset(0px 0px round 18px)" };
       const an = g.animate(back ? [big, small] : [small, big], { ...A, fill: "forwards" }); an.finished.then(() => g.remove(), () => g.remove()); return an; };
     const still = f => { el.classList.add("still"); f(); void el.offsetHeight; el.classList.remove("still"); };
-    const toggle = (m, op) => { if (m.classList.contains("open") === op || m.dataset.busy) return; m.dataset.busy = 1;
+    let seq = 0; const toggle = (m, op) => { if (m.classList.contains("open") === op || m.dataset.busy) return; const id = String(++seq); m.dataset.busy = id; /* each run owns its id, so a stale backup timer can never end a newer run */
       const A = op ? OPEN : CLOSE, mini = m.querySelector(".mini"), th = [...m.querySelectorAll(".mth > div")], tiles = [...m.querySelectorAll(".strip > a")].slice(0, th.length);
       const rest = [...m.querySelectorAll(".strip > *")].filter(x => !tiles.includes(x)), body = m.querySelector(".body"), src = e => e.querySelector("img:last-child").src;
       const rect = e => { const a = e.getBoundingClientRect(), b = m.getBoundingClientRect(); return { left: a.left - b.left, top: a.top - b.top, width: a.width, height: a.height }; };
@@ -497,7 +517,7 @@
       else { rest.forEach(x => x.animate(x.matches("a") ? [{ opacity: 1, translate: "0 0" }, { opacity: 0, translate: "70px 0" }] : [{ opacity: 1 }, { opacity: 0 }], { duration: x.matches("a") ? 260 : 160, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" }));
         body.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 160, fill: "forwards" });
         mini.animate([{ opacity: 0, translate: "8px 0" }, { opacity: 1, translate: "0 0" }], { duration: 360, delay: A.duration * .35, easing: "cubic-bezier(.2,.8,.3,1)", fill: "both" }); }
-      const end = () => { if (!m.dataset.busy) return; delete m.dataset.busy;
+      const end = () => { if (m.dataset.busy !== id) return; delete m.dataset.busy;
         if (!op) { still(() => m.classList.remove("open")); m.getAnimations({ subtree: true }).forEach(a => a.cancel()); }
         else { hA.cancel(); setTimeout(() => fx.forEach(a => { try { if (a.playState !== "finished") a.finish(); } catch (e) { a.cancel(); } }), 500); }
         m.style.overflow = ""; hide.forEach(x => x.style.visibility = ""); };

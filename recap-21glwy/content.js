@@ -147,7 +147,7 @@ window.CASE = {
       { title: "Beginner workshop", length: "2.5 hrs", /* estimated from file size vs the 3-hr opening; confirm */ link: "https://drive.google.com/file/d/1P0BgB3Hp5LtN-blKgpukJSYKEqR1ndF1/view?usp=sharing" },
       { title: "Advanced workshop", length: "1.5 hrs", /* estimated from file size vs the 3-hr opening; confirm */ link: "https://drive.google.com/file/d/1K5z6YGjib5n1uBCK6-4TWo3o_jmUCxgm/view?usp=sharing" },
     ],
-    projects: { n: "320", link: TBD("Link to see every project") },
+    projects: { n: "320", link: "https://svsdschool.github.io/competition/gallery/" },
     // shown on the module bar, left to right
     hours: [{ n: "7 hrs", label: "of workshops" }, { n: "24 hrs", label: "of office hours" }, { n: "14 hrs", label: "of judging" }], // 7 + 24 + 14 = the 45 hr total
     total: [{ n: "45 hrs", label: "of programming" }], // the module bar shows one total, like the NYC days
@@ -258,7 +258,7 @@ window.CASE = {
     { time: "Oct 17", item: "Beginner workshop", session: 1, by: [PEOPLE.me] },
     { time: "Oct 18", item: "Advanced workshop", session: 2, by: [PEOPLE.me] },
     { time: "Oct 21", item: "Submissions due" },
-    { time: "Oct 22–26", item: "Judging", cta: { label: "See all projects", url: TBD("Link to see every project") } },
+    { time: "Oct 22–26", item: "Judging", cta: { label: "See all projects", url: "https://svsdschool.github.io/competition/gallery/" } },
   ],
 
   // End · every relevant link, tucked behind one button
@@ -268,7 +268,7 @@ window.CASE = {
     { label: "Opening ceremony + AI prototyping workshop", url: "https://drive.google.com/file/d/1wMBo-vRFy7IPaot60g6RfP5NVWClWtPt/view" },
     { label: "Beginner workshop", url: "https://drive.google.com/file/d/1P0BgB3Hp5LtN-blKgpukJSYKEqR1ndF1/view?usp=sharing" },
     { label: "Advanced workshop", url: "https://drive.google.com/file/d/1K5z6YGjib5n1uBCK6-4TWo3o_jmUCxgm/view?usp=sharing" },
-    { label: "All submitted projects", url: TBD("link") },
+    { label: "All submitted projects", url: "https://svsdschool.github.io/competition/gallery/" },
     { label: "Top portfolios", url: "https://docs.google.com/spreadsheets/d/1H7CD98YeZZeotu2DOD2p3IXIc6dbKcIiSlx7tXjCFAo/edit?usp=sharing" },
   ],
 };

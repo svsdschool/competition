@@ -193,7 +193,7 @@ window.CASE = {
     logos: "images/logos.png",
     // one string per paragraph; <em> marks emphasis
     text: [
-      "This fall we ran <em>the largest</em> national design competition, with 736 students (the next biggest had 675) from 105 schools.",
+      "This fall we collaborated with <a href=\"https://www.svsd.school\" target=\"_blank\" rel=\"noopener\">Silicon Valley School of Design</a> to run <em>the largest</em> national design competition, with 736 students (the next biggest had 675) from 105 schools.",
       "We flew the top 5 teams out to NYC for a weekend of workshops, bonding, and a final live crit of their projects.",
       "In the process, we created evergreen recruiting assets & built bonds with top students.",
     ],

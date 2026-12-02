@@ -1,0 +1,4 @@
+:HL["/competition/gallery/_next/static/chunks/3c-9-3ws5oygd.css","style"]
+:HL["https://svsdschool.github.io/competition/images/sponsors.png","image"]
+1:[["children",{"s":"__PAGE__","h":160}]]
+0:{"b":"l75fcWCf1GjANpHBMSQFe","t":{"t":{"s":"","h":80,"c":"$Q1"}}}

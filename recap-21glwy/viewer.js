@@ -3,7 +3,7 @@
    Shared by v7.html and videos.html; styles in viewer.css. */
 (() => {
   const th = (p, q = "maxresdefault") => `https://i.ytimg.com/vi/${p.yt}/${q}.jpg`;
-  const img = p => `<img src="${th(p)}" onerror="this.onerror=null;this.src='${th(p, "hqdefault")}'" alt="" draggable="false">`;
+  const img = p => p.thumb ? `<img src="${p.thumb}" alt="" draggable="false">` : `<img src="${th(p)}" onerror="this.onerror=null;this.src='${th(p, "hqdefault")}'" alt="" draggable="false">`;
   const url = p => `https://www.youtube.com/watch?v=${p.yt}`;
   const tag = p => `<span class="tag${p.place === "Winner" ? " w" : ""}">${p.place}</span>`;
   const ICON = {

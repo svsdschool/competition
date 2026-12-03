@@ -88,11 +88,11 @@ window.CASE = {
   // 4 · The final crit
   crit: {
     presentations: [
-      { place: "Winner", team: "Team 3", project: "Interactive Storytelling Tool", yt: "FcaPWXJ2EXw", len: "29:42" },
-      { place: "Runner-up", team: "Team 5", project: "Reading For Groups", yt: "tI_5bHrdE-0", len: "30:08" },
-      { place: "Finalist", team: "Team 1", project: "Predictable Prototyping Tools", yt: "JQA1dkyRAS8", len: "27:25" },
-      { place: "Finalist", team: "Team 2", project: "Personal Color Tool", yt: "YBwFFNZbugQ", len: "29:30" },
-      { place: "Finalist", team: "Team 4", project: "Documenting Your Design Work", yt: "G-U_4DMzh1Y", len: "32:08" },
+      { place: "Winner", team: "Team 3", project: "Interactive Storytelling Tool", yt: "FcaPWXJ2EXw", len: "29:42", thumb: "images/thumbs/team-3.jpg" },
+      { place: "Runner-up", team: "Team 5", project: "Reading For Groups", yt: "tI_5bHrdE-0", len: "30:08", thumb: "images/thumbs/team-5.jpg" },
+      { place: "Finalist", team: "Team 1", project: "Predictable Prototyping Tools", yt: "JQA1dkyRAS8", len: "27:25", thumb: "images/thumbs/team-1.jpg" },
+      { place: "Finalist", team: "Team 2", project: "Personal Color Tool", yt: "YBwFFNZbugQ", len: "29:30", thumb: "images/thumbs/team-2.jpg" },
+      { place: "Finalist", team: "Team 4", project: "Documenting Your Design Work", yt: "G-U_4DMzh1Y", len: "32:08", thumb: "images/thumbs/team-4.jpg" },
     ],
     feedbackShots: [TBD("Screenshot of guest feedback"), TBD("Screenshot of guest feedback"), TBD("Screenshot of guest feedback")],
   },
